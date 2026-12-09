@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr" data-pal="sage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şule & Aziz Barış</title>
+<meta name="claude:search" content="Animasyonlu dijital düğün davetiyesi. Mühürlü ve kurdeleli bir zarfa dokununca zarf açılıyor, kart çıkıyor; çiçek çerçevesi içinde isimler, geri sayım, davet metni, aileler, mekan ve WhatsApp üzerinden katılım bildirimi formu görünüyor. Arka planda yumuşak piyano müziği çalıyor. Düğün davetiyesi, e-davetiye, wedding invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, airy; few hues, fine detail
+   IDEA: a letterpress invitation card that arrives in a sealed, ribboned envelope
+   PICTURE: painted garlands of white blooms and olive leaves that grow around the names
+   COLOUR and TYPE: one palette per data-pal (default sage, ivory, gold); Great Vibes names + Cormorant Garamond
+   LAYOUT: one centred column like a folded card, full-width colour bands */
+:root{color-scheme:light;
+--bg:#e3e8da;--paper:#fcfaf4;--ink:#2c3628;--soft:#5f6a57;--acc:#5b7049;--accInk:#fbf9f3;--gold:#b0925a;--deep:#3d4c35;
+--env1:#97a986;--env2:#7f926f;--env3:#8c9e7b;--seal1:#e3cb93;--seal2:#b8975a;--seal3:#8a6c38;
+--p1:#ffffff;--p2:#f6f2e8;--p3:#d9ccb0;--r1:#fffdf8;--r2:#f1eadb;--r3:#cdbd9a;--l1:#9fb388;--l2:#4c613d;--pet:#fbf8f0}
+[data-pal=wine]{--bg:#f5efe9;--paper:#fffaf5;--ink:#3a2026;--soft:#7d6066;--acc:#6e2434;--accInk:#fbefe9;--gold:#b48a4c;--deep:#4a1824;
+--env1:#efe4da;--env2:#e2d2c4;--env3:#e8dbcf;--seal1:#a24a5c;--seal2:#6e2434;--seal3:#4a1824;--p1:#fff8f2;--p2:#f1e1d6;--p3:#d7b9a4;--r1:#d9707f;--r2:#9c2f45;--r3:#5d1424;--l1:#8f9f78;--l2:#4b5a39;--pet:#c9606f}
+[data-pal=navy]{--bg:#eef0f4;--paper:#fbfbfd;--ink:#1b2440;--soft:#5d6680;--acc:#1f2d55;--accInk:#f3f4f8;--gold:#b89a5e;--deep:#121a33;
+--env1:#e6e8ef;--env2:#d5d9e4;--env3:#dde0e9;--seal1:#4a5a8a;--seal2:#1f2d55;--seal3:#121a33;--p1:#ffffff;--p2:#eceef4;--p3:#c4c9d8;--r1:#ffffff;--r2:#e4e6ee;--r3:#aab1c6;--l1:#9aa98e;--l2:#4f5f45;--pet:#dfe3ee}
+[data-pal=blue]{--bg:#eef3f6;--paper:#fbfdfe;--ink:#253645;--soft:#62717d;--acc:#6f93ad;--accInk:#ffffff;--gold:#b49a66;--deep:#3d5a70;
+--env1:#e5ecf1;--env2:#d3dfe7;--env3:#dce5ec;--seal1:#9cb7cb;--seal2:#6f93ad;--seal3:#4a6b83;--p1:#ffffff;--p2:#e9f0f5;--p3:#b9cad7;--r1:#f4f8fb;--r2:#cfdeea;--r3:#8eaac0;--l1:#a6b89a;--l2:#5a6e4c;--pet:#d7e4ee}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.locked{overflow:hidden;height:100svh}
+main{position:relative;z-index:1}
+.band{padding:clamp(56px,9vw,104px) max(6vw,20px);text-align:center;position:relative}
+.wrap{max-width:600px;margin:0 auto}
+h2{font:400 clamp(44px,10vw,60px)/1.1 "Great Vibes",cursive;margin:0 0 .25em;color:var(--acc)}
+p{margin:.4em 0}
+.small{font-size:15px;color:var(--soft)}
+.lbl{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 25%,var(--paper),var(--env2));perspective:1600px;overflow:hidden}
+.env{position:relative;width:min(76vw,340px);aspect-ratio:.7;cursor:pointer;border:0;padding:0;background:none;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:2px solid var(--acc);outline-offset:10px}
+.env .back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(170deg,var(--env2),var(--env3));box-shadow:0 40px 70px -28px rgba(40,40,30,.5)}
+.env .card{position:absolute;inset:5% 6% 4%;background:var(--paper);border-radius:3px;z-index:2;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.env .card::before{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.env .card span{font:44px/1 "Great Vibes",cursive;color:var(--acc)}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:6px;overflow:hidden;pointer-events:none}
+.env .front svg{position:absolute;inset:0;width:100%;height:100%}
+.env .flap{position:absolute;left:0;right:0;top:0;height:54%;transform-origin:50% 0;z-index:4;transform-style:preserve-3d}
+.env .flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;filter:drop-shadow(0 5px 5px rgba(40,40,30,.16))}
+.env .flap .in{transform:rotateX(180deg)}
+.env .rib{position:absolute;top:47%;height:30px;width:50%;z-index:5;background:linear-gradient(var(--paper),var(--p2));box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.rib.l{left:0}.rib.r{right:0}
+.env .seal{color:#fffaf0!important;position:absolute;left:50%;top:calc(47% + 15px);width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;z-index:6;background:radial-gradient(circle at 34% 28%,var(--seal1),var(--seal2) 58%,var(--seal3));box-shadow:0 5px 12px rgba(20,20,10,.4),inset 0 0 0 7px rgba(255,255,255,.07),inset 0 -6px 10px rgba(0,0,0,.2);display:grid;place-items:center;color:var(--accInk);font:32px/1 "Great Vibes",cursive}
+.env .seal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--seal2) 40%,transparent);animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.hint{position:absolute;bottom:max(8vh,30px);left:0;right:0;text-align:center;color:var(--soft);font-size:17px;letter-spacing:.06em}
+#flash{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none}
+/* hero */
+.hero{position:relative;overflow:clip;min-height:100svh;display:grid;place-items:center;padding:28px 16px 60px}
+.frame{position:relative;width:min(90vw,500px);aspect-ratio:.62;background:var(--paper);border-radius:4px;box-shadow:0 50px 90px -50px rgba(40,40,30,.45);display:grid;place-items:center;text-align:center}
+.frame .bd{position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);transform-origin:50% 50%}
+.frame .fl{position:absolute;width:52%;pointer-events:none;overflow:visible}
+.fl.tl{top:-6%;left:-8%}.fl.br{bottom:-6%;right:-8%;transform:rotate(180deg)}
+.fl.tr{top:-3%;right:-6%;width:28%;transform:scaleX(-1) rotate(20deg)}.fl.bl{bottom:-3%;left:-6%;width:28%;transform:rotate(200deg)}
+.fl .it{transform-box:fill-box;transform-origin:50% 50%}
+.names{position:relative;z-index:1;padding:0 13%}
+.names h1{font:400 clamp(54px,14.5vw,84px)/1 "Great Vibes",cursive;margin:8px 0 0;color:var(--ink)}
+.names h1 .w{display:block;clip-path:inset(0 100% 0 0)}
+.names .amp{display:block;font:400 clamp(34px,8vw,46px)/1.15 "Great Vibes",cursive;color:var(--gold)}
+.date{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;font-size:17px}
+.date b{font:500 clamp(42px,10vw,56px)/1 "Cormorant Garamond",serif;color:var(--acc)}
+.date span{position:relative;padding:5px 8px;min-width:90px}
+.date span::before,.date span::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(var(--ln,1))}
+.date span::before{top:0}.date span::after{bottom:0}
+.cue{position:absolute;bottom:20px;left:50%;translate:-50% 0;display:grid;justify-items:center;gap:4px;color:var(--soft);font-size:14px;text-decoration:none}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+/* countdown */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:22px auto 0}
+.grid4>div{background:var(--paper);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;padding:16px 2px 12px;overflow:hidden}
+.grid4 b{display:block;font:500 clamp(32px,8.5vw,48px)/1.05 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums;color:var(--acc)}
+.grid4 small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+/* message */
+.msg{background:var(--acc);color:var(--accInk)}
+.msg h2,.msg .lbl{color:var(--accInk)}
+.msg p.q{font-size:clamp(20px,4.8vw,23px);font-style:italic}
+.orn{width:150px;margin:20px auto;display:block;color:var(--gold)}
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.fam p{margin:0}
+.fam .fn{font:500 21px/1.35 "Cormorant Garamond",serif}
+.fam .lbl{font-size:12px;opacity:.85;margin-bottom:6px}
+/* venue */
+.card2{background:var(--paper);border-radius:4px;padding:clamp(28px,6vw,44px);box-shadow:0 30px 60px -40px rgba(40,40,30,.45);max-width:520px;margin:0 auto;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.card2 h3{font:600 30px/1.2 "Cormorant Garamond",serif;margin:.15em 0;color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:40px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font:600 17px/1 "Cormorant Garamond",serif;letter-spacing:.03em;background:transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(0,0,0,.3)}
+.btn.fill{background:var(--acc);color:var(--accInk)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* rsvp */
+.lcv{background:var(--deep);color:var(--accInk)}
+.lcv h2{color:var(--accInk)}
+.lcv .small{color:color-mix(in srgb,var(--accInk) 80%,transparent)}
+.dl{display:inline-block;margin-top:6px;padding:6px 16px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:30px;color:var(--accInk)}
+.form{display:grid;gap:14px;max-width:420px;margin:26px auto 0;text-align:left}
+.form label{display:grid;gap:6px;font-size:16px}
+.form input:not([type=radio]),.form select,.form textarea{font:17px/1.4 "Cormorant Garamond",serif;padding:12px 14px;min-height:48px;border-radius:6px;border:1px solid transparent;background:var(--paper);color:var(--ink);width:100%}
+.form :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:block}.seg input{position:absolute;opacity:0}
+.seg span{display:grid;place-items:center;min-height:48px;border:1px solid color-mix(in srgb,var(--accInk) 55%,transparent);border-radius:40px;cursor:pointer;font-weight:600;transition:background .3s,color .3s}
+.seg input:checked+span{background:var(--accInk);color:var(--deep)}
+.seg input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.lcv .btn.fill{background:var(--gold);border-color:var(--gold);color:#fff;justify-self:center;margin-top:8px}
+.err{color:#ffd9b0;min-height:1em}
+.foot{background:var(--bg);padding:56px 20px 80px;text-align:center}
+.foot .script{font:44px/1.2 "Great Vibes",cursive;color:var(--acc);display:block}
+#mu{position:fixed;right:16px;bottom:16px;z-index:10;width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:var(--paper);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+#mu svg{width:22px;height:22px}
+#mu .bars{display:flex;gap:2px;align-items:flex-end;height:18px}
+#mu .bars i{width:3px;background:currentColor;height:4px;border-radius:2px}
+#mu.on .bars i{animation:eq 1s ease-in-out infinite}#mu.on .bars i:nth-child(2){animation-delay:.2s}#mu.on .bars i:nth-child(3){animation-delay:.4s}#mu.on .bars i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:18px}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:2}
+.nojs .names h1 .w{clip-path:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}#petals{display:none}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="gp" cx="40%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--p1)"/><stop offset=".6" style="stop-color:var(--p2)"/><stop offset="1" style="stop-color:var(--p3)"/></radialGradient>
+<radialGradient id="gr" cx="40%" cy="30%" r="75%"><stop offset="0" style="stop-color:var(--r1)"/><stop offset=".6" style="stop-color:var(--r2)"/><stop offset="1" style="stop-color:var(--r3)"/></radialGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset="1" style="stop-color:var(--l2)"/></linearGradient>
+<symbol id="rose" viewBox="-50 -50 100 100" overflow="visible"><circle r="42" fill="url(#gr)"/>
+<g fill="url(#gr)" stroke="var(--r3)" stroke-width=".7" stroke-opacity=".5">
+<path d="M0 0C-40-14-30-46 0-46 30-46 40-14 0 0Z" transform="rotate(0)"/><path d="M0 0C-40-14-30-46 0-46 30-46 40-14 0 0Z" transform="rotate(72)"/><path d="M0 0C-40-14-30-46 0-46 30-46 40-14 0 0Z" transform="rotate(144)"/><path d="M0 0C-40-14-30-46 0-46 30-46 40-14 0 0Z" transform="rotate(216)"/><path d="M0 0C-40-14-30-46 0-46 30-46 40-14 0 0Z" transform="rotate(288)"/>
+<path d="M0 0C-28-10-22-34 0-34 22-34 28-10 0 0Z" transform="rotate(36)"/><path d="M0 0C-28-10-22-34 0-34 22-34 28-10 0 0Z" transform="rotate(156)"/><path d="M0 0C-28-10-22-34 0-34 22-34 28-10 0 0Z" transform="rotate(276)"/>
+<path d="M0 0C-18-6-14-22 0-22 14-22 18-6 0 0Z" transform="rotate(100)"/><path d="M0 0C-18-6-14-22 0-22 14-22 18-6 0 0Z" transform="rotate(220)"/><path d="M0 0C-18-6-14-22 0-22 14-22 18-6 0 0Z" transform="rotate(340)"/></g>
+<path d="M-6 2C-6-6 5-7 6-1 6 4 0 6-3 4" fill="none" stroke="var(--r3)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
+<symbol id="bloom" viewBox="-50 -50 100 100" overflow="visible">
+<g fill="url(#gp)" stroke="var(--p3)" stroke-width=".8"><path d="M0 0C-16-12-14-44 0-46 14-44 16-12 0 0Z"/><path d="M0 0C-16-12-14-44 0-46 14-44 16-12 0 0Z" transform="rotate(72)"/><path d="M0 0C-16-12-14-44 0-46 14-44 16-12 0 0Z" transform="rotate(144)"/><path d="M0 0C-16-12-14-44 0-46 14-44 16-12 0 0Z" transform="rotate(216)"/><path d="M0 0C-16-12-14-44 0-46 14-44 16-12 0 0Z" transform="rotate(288)"/></g>
+<circle r="8" fill="#d9b86c"/><g fill="#a8853e"><circle cx="-3" cy="-2" r="1.4"/><circle cx="3" cy="-1" r="1.4"/><circle cx="0" cy="3" r="1.4"/></g></symbol>
+<symbol id="leaf" viewBox="-10 -40 20 80" overflow="visible"><path d="M0-38C11-20 11 20 0 38-11 20-11-20 0-38Z" fill="url(#gl)"/><path d="M0-34V34" stroke="#fff" stroke-width=".7" opacity=".35"/></symbol>
+<symbol id="bud" viewBox="-10 -10 20 20" overflow="visible"><circle r="8" fill="url(#gp)" stroke="var(--p3)" stroke-width=".6"/></symbol>
+<symbol id="garland" viewBox="0 0 300 300" overflow="visible">
+<path class="stem" d="M20 40C80 30 150 50 200 110 230 150 250 200 260 270" fill="none" stroke="var(--l2)" stroke-width="2"/>
+<path class="stem" d="M40 20C60 80 70 150 120 200" fill="none" stroke="var(--l2)" stroke-width="1.5"/>
+<use href="#leaf" width="22" height="80" x="150" y="40" transform="rotate(50 161 80)"/><use href="#leaf" width="22" height="80" x="200" y="120" transform="rotate(-20 211 160)"/>
+<use href="#leaf" width="18" height="66" x="230" y="200" transform="rotate(10 239 233)"/><use href="#leaf" width="22" height="80" x="40" y="90" transform="rotate(-30 51 130)"/>
+<use href="#leaf" width="20" height="70" x="95" y="150" transform="rotate(-50 105 185)"/><use href="#leaf" width="20" height="74" x="110" y="10" transform="rotate(80 120 47)"/>
+<use href="#leaf" width="18" height="64" x="10" y="130" transform="rotate(-10 19 162)"/>
+<use href="#bloom" width="70" height="70" x="120" y="62"/><use href="#rose" width="118" height="118" x="2" y="2"/><use href="#bloom" width="66" height="66" x="80" y="100"/>
+<use href="#rose" width="54" height="54" x="186" y="150"/><use href="#bud" width="18" height="18" x="250" y="250"/><use href="#bud" width="14" height="14" x="128" y="196"/><use href="#bud" width="16" height="16" x="190" y="46"/>
+</symbol>
+</defs>
+</svg>
+
+<div id="intro">
+  <button class="env" id="env" aria-label="Davetiyeyi aç">
+    <div class="back"></div>
+    <div class="card"><span>Ş &amp; AB</span></div>
+    <div class="front"><svg viewBox="0 0 100 143" preserveAspectRatio="none"><path d="M0 143L50 80 100 143Z" style="fill:var(--env2)"/><path d="M0 0L50 84 0 143Z" style="fill:var(--env1)"/><path d="M100 0L50 84 100 143Z" style="fill:var(--env3)"/></svg>
+      <svg viewBox="0 0 300 300" style="width:68%;height:auto;inset:auto auto -8% -14%;transform:rotate(-90deg)"><use href="#garland"/></svg>
+    </div>
+    <div class="flap"><svg viewBox="0 0 100 76" preserveAspectRatio="none"><path d="M0 0H100L50 76Z" style="fill:var(--env1)"/><path d="M0 0H100L50 76Z" fill="url(#fsh)" opacity=".0"/></svg><svg class="in" viewBox="0 0 100 76" preserveAspectRatio="none"><path d="M0 0H100L50 76Z" style="fill:var(--env2)"/></svg></div>
+    <div class="rib l"></div><div class="rib r"></div>
+    <div class="seal">ŞB</div>
+  </button>
+  <div class="hint">Davetiyeyi açmak için dokunun</div>
+  <div id="flash"></div>
+</div>
+
+<canvas id="petals"></canvas>
+<button id="mu" aria-label="Müziği aç veya kapat"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<audio id="au" src="music.mp3" loop preload="auto"></audio>
+
+<main>
+<section class="hero" id="top">
+  <div class="frame">
+    <div class="bd"></div>
+    <svg class="fl tl" viewBox="0 0 300 300"><use href="#garland"/></svg>
+    <svg class="fl tr" viewBox="0 0 300 300"><use href="#garland"/></svg>
+    <svg class="fl bl" viewBox="0 0 300 300"><use href="#garland"/></svg>
+    <svg class="fl br" viewBox="0 0 300 300"><use href="#garland"/></svg>
+    <div class="names">
+      <div class="lbl h-a">Evleniyoruz</div>
+      <h1><span class="w">Şule</span><span class="amp h-b">&amp;</span><span class="w">Aziz Barış</span></h1>
+      <div class="date h-c"><span>Cumartesi</span><b>04</b><span>Eylül 2027</span></div>
+      <p class="small h-d" style="margin-top:14px">Saat 19:00 · Diyarbakır Öğretmenevi</p>
+    </div>
+  </div>
+  <a class="cue h-d" href="#geri-sayim">kaydırın<i></i></a>
+</section>
+
+<section class="band" id="geri-sayim">
+  <div class="wrap">
+    <div class="lbl rv">4 Eylül 2027</div>
+    <h2 class="rv">Geri sayım</h2>
+    <div class="grid4"><div class="rv"><b id="d">0</b><small>Gün</small></div><div class="rv"><b id="h">00</b><small>Saat</small></div><div class="rv"><b id="m">00</b><small>Dakika</small></div><div class="rv"><b id="s">00</b><small>Saniye</small></div></div>
+  </div>
+</section>
+
+<section class="band msg">
+  <div class="wrap">
+    <h2 class="rv">Sevgili misafirimiz</h2>
+    <p class="q rv">Birlikte güldüğümüz, birlikte hayal kurduğumuz günlerin ardından, ömür boyu sürecek yolculuğumuzun ilk adımını atıyoruz.</p>
+    <p class="q rv">Bu mutlu günümüzde sevincimize ortak olmanız, bizim için en güzel hediye olacaktır.</p>
+    <svg class="orn rv" viewBox="0 0 150 20"><path d="M0 10H60M90 10H150" stroke="currentColor"/><use href="#bud" x="66" y="1" width="18" height="18"/></svg>
+    <div class="fam">
+      <div class="rv"><p class="lbl">Gelinin ailesi</p><p class="fn">Recep &amp; Hatice Çelik</p></div>
+      <div class="rv"><p class="lbl">Damadın ailesi</p><p class="fn">Sadık &amp; Bahar Ateş</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mekan">
+  <div class="card2 rv">
+    <div class="lbl">Düğün töreni</div>
+    <h2 style="margin-top:6px">Sizi bekliyoruz</h2>
+    <p>Cumartesi, 4 Eylül 2027</p>
+    <h3>Saat 19:00</h3>
+    <p>Diyarbakır Öğretmenevi</p>
+    <div class="btns">
+      <a class="btn fill" href="https://www.google.com/maps/search/?api=1&amp;query=Diyarbak%C4%B1r+%C3%96%C4%9Fretmenevi" target="_blank" rel="noopener">Yol tarifi al</a>
+      <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%C5%9Eule+%26+Aziz+Bar%C4%B1%C5%9F+D%C3%BC%C4%9F%C3%BCn&amp;dates=20270904T160000Z/20270904T220000Z&amp;location=Diyarbak%C4%B1r+%C3%96%C4%9Fretmenevi" target="_blank" rel="noopener">Takvime ekle</a>
+    </div>
+  </div>
+</section>
+
+<section class="band lcv" id="lcv">
+  <div class="wrap">
+    <h2 class="rv">Katılım bildirimi</h2>
+    <p class="rv">Lütfen katılım durumunuzu bize iletin.</p>
+    <span class="dl rv">Son tarih: 1 Ağustos 2027</span>
+    <form id="f" class="form rv" novalidate>
+      <label>Adınız soyadınız<input id="fn" autocomplete="name"></label>
+      <div class="seg" role="radiogroup" aria-label="Katılım">
+        <label><input type="radio" name="k" value="Katılıyorum" checked><span>Katılıyorum</span></label>
+        <label><input type="radio" name="k" value="Maalesef katılamıyorum"><span>Katılamıyorum</span></label>
+      </div>
+      <label id="cntw">Kişi sayısı<select id="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label>Notunuz (isteğe bağlı)<textarea id="nt" rows="2"></textarea></label>
+      <a class="btn fill" id="wa" href="https://wa.me/905313552131" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+      <p class="small err" id="err" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="script rv">Şule &amp; Aziz Barış</span>
+  <p class="small rv">04 · 09 · 2027</p>
+</footer>
+</main>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],el=k=>document.getElementById(k);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,G=window.gsap&&!RM;
+const intro=el('intro'),env=el('env'),au=el('au'),mu=el('mu');
+au.volume=0;
+const fadeTo=(v,ms)=>{const s=au.volume,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);au.volume=s+(v-s)*k;if(k<1)requestAnimationFrame(f);else if(v===0)au.pause()};requestAnimationFrame(f)};
+const play=()=>{au.play().then(()=>{mu.classList.add('on');fadeTo(.6,2500)}).catch(()=>{})};
+mu.addEventListener('click',()=>{if(au.paused)play();else{mu.classList.remove('on');fadeTo(0,600)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused){au.pause();au.dataset.r=1}else if(!document.hidden&&au.dataset.r){delete au.dataset.r;au.play().catch(()=>{})}});
+
+/* hero intro */
+const heroIn=()=>{
+  if(!G){$$('.names h1 .w').forEach(w=>w.style.clipPath='none');return}
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('.frame',{scale:.92,opacity:0,y:30,duration:1.2})
+    .from('.frame .bd',{scale:.96,opacity:0,duration:1},'-=.7');
+  $$('.fl').forEach((f,i)=>{const its=f.querySelectorAll('use');
+    tl.from(f,{opacity:0,duration:.6},.4+i*.12);
+    tl.from(f.querySelector('use'),{scale:.4,transformOrigin:i%2?'100% 100%':'0% 0%',duration:1.6,ease:'expo.out'},.4+i*.12)});
+  tl.from('.h-a',{opacity:0,letterSpacing:'.6em',duration:1.2},.9)
+    .to('.names h1 .w',{clipPath:'inset(0 0% 0 0)',duration:1.4,stagger:.7,ease:'power2.inOut'},1.2)
+    .from('.h-b',{opacity:0,scale:.3,rotate:-30,duration:.9,ease:'back.out(2)'},1.9)
+    .fromTo('.date span',{'--ln':0},{'--ln':1,duration:.9,stagger:.1},2.8)
+    .from('.date b',{opacity:0,y:20,duration:.8},2.9)
+    .from('.date span',{opacity:0,duration:.6,stagger:.1},2.9)
+    .from('.h-d',{opacity:0,y:14,duration:.8,stagger:.15},3.3);
+};
+
+/* envelope */
+let opened=false;
+const done=()=>{document.body.classList.remove('locked');intro.remove();if(G)ScrollTrigger.refresh()};
+const open=()=>{
+  if(opened)return;opened=true;play();
+  if(!G){done();heroIn();return}
+  gsap.killTweensOf(env);
+  const tl=gsap.timeline({onComplete:done});
+  tl.to('.hint',{opacity:0,duration:.3})
+    .to('.seal',{scale:1.15,duration:.15,ease:'power1.out'},0)
+    .to('.seal',{scale:0,rotate:90,opacity:0,duration:.45,ease:'back.in(2)'},.15)
+    .to('.rib.l',{xPercent:-110,opacity:0,duration:.7,ease:'power3.in'},.35)
+    .to('.rib.r',{xPercent:110,opacity:0,duration:.7,ease:'power3.in'},.35)
+    .to('.flap',{rotateX:180,duration:.9,ease:'power2.inOut'},.85)
+    .set('.flap',{zIndex:1},1.3)
+    .to('.env .card',{yPercent:-55,duration:1.1,ease:'power3.out'},1.6)
+    .to('.env .back,.env .front',{yPercent:60,opacity:0,duration:.9,ease:'power2.in'},2.4)
+    .to('.env .flap',{yPercent:110,opacity:0,duration:.9,ease:'power2.in'},2.4)
+    .to('.env .card',{scale:2.6,yPercent:-20,duration:1.1,ease:'power2.in'},2.7)
+    .to('#flash',{opacity:1,duration:.5},3.25)
+    .add(heroIn,3.5)
+    .to(intro,{opacity:0,duration:.8},3.6);
+};
+env.addEventListener('click',open);
+if(G){gsap.to(env,{y:-10,rotate:-.6,duration:2.2,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.from(env,{y:60,opacity:0,duration:1.2,ease:'power3.out'})}
+
+/* scroll reveals */
+if(G){gsap.registerPlugin(ScrollTrigger);
+  $$('.rv').forEach(n=>gsap.from(n,{opacity:0,y:34,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:n,start:'top 88%'}}));
+  ScrollTrigger.create({trigger:'.grid4',start:'top 85%',once:true,onEnter:()=>{started=true;const o={k:0};gsap.to(o,{k:1,duration:2,ease:'power3.out',onUpdate:()=>render(o.k)})}});
+}
+/* countdown */
+const T=new Date('2027-09-04T19:00:00+03:00').getTime();let started=!G;
+const parts=()=>{const x=Math.max(0,T-Date.now())/1000;return[Math.floor(x/86400),Math.floor(x%86400/3600),Math.floor(x%3600/60),Math.floor(x%60)]};
+const ids=['d','h','m','s'];
+const render=k=>{const p=parts();ids.forEach((id,i)=>{const v=Math.round(p[i]*k);const t=i?String(v).padStart(2,'0'):String(v);const e=el(id);if(e.textContent!==t){e.textContent=t;if(k===1&&G&&id!=='s'){gsap.fromTo(e,{y:-12,opacity:0},{y:0,opacity:1,duration:.5})}}})};
+render(started?1:0);setInterval(()=>{if(started)render(1)},1000);
+
+/* rsvp */
+const fn=el('fn'),cnt=el('cnt'),nt=el('nt'),wa=el('wa'),err=el('err'),cntw=el('cntw');
+const upd=()=>{const k=$('input[name=k]:checked').value,yes=k==='Katılıyorum';cntw.style.display=yes?'':'none';
+  const t='Merhaba, Şule & Aziz Barış düğünü (4 Eylül 2027) için katılım bildirimi:\nİsim: '+fn.value.trim()+'\nDurum: '+k+(yes?'\nKişi sayısı: '+cnt.value:'')+(nt.value.trim()?'\nNot: '+nt.value.trim():'');
+  wa.href='https://wa.me/905313552131?text='+encodeURIComponent(t)};
+el('f').addEventListener('input',upd);el('f').addEventListener('change',upd);el('f').addEventListener('submit',e=>e.preventDefault());upd();
+wa.addEventListener('click',e=>{if(!fn.value.trim()){e.preventDefault();err.textContent='Lütfen adınızı yazın.';fn.focus();if(G)gsap.fromTo(fn,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'})}else err.textContent=''});
+
+/* petals */
+const c=el('petals'),g=c.getContext('2d');
+if(!RM){
+  let W,H,P=[];const rs=()=>{const r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};rs();addEventListener('resize',rs);
+  const cs=getComputedStyle(document.documentElement),cols=[cs.getPropertyValue('--pet').trim(),cs.getPropertyValue('--p2').trim(),cs.getPropertyValue('--l1').trim()];
+  for(let i=0;i<16;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:5+Math.random()*6,v:.25+Math.random()*.5,a:Math.random()*6,w:.006+Math.random()*.012,r:Math.random()*6,c:cols[i%3]});
+  const loop=()=>{g.clearRect(0,0,W,H);for(const p of P){p.y+=p.v;p.a+=p.w;p.r+=p.w*1.5;p.x+=Math.sin(p.a)*.5;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+    g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,.35+.65*Math.abs(Math.cos(p.a*1.3)));g.globalAlpha=.7;g.fillStyle=p.c;g.strokeStyle='rgba(0,0,0,.08)';
+    g.beginPath();g.moveTo(0,-p.s);g.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.7,0,p.s);g.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.6,0,-p.s);g.fill();g.stroke();g.restore()}
+    requestAnimationFrame(loop)};loop();
+}
+}
+</script>
+</body>
+</html>
